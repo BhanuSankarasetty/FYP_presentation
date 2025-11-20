@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FYP Pitch Deck</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --primary-blue: #125AAD;
+            --primary-green: #009966;
+            --accent-orange: #F5A623;
+            --bg-white: #FFFFFF;
+            --text-dark: #1e293b;
+            --text-light: #64748b;
+            --bg-gradient: linear-gradient(135deg, #f0f4f8 0%, #ffffff 100%);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #e2e8f0;
+            display: grid;
+            gap: 20px;
+            grid-template-columns: 1fr;
+            margin: 0;
+            min-height: 100vh;
+            padding: 20px 0;
+            place-items: center;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .slide-container {
+            background: var(--bg-white);
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            display: flex;
+            flex-direction: column;
+            height: 720px;
+            overflow: hidden;
+            padding: 60px;
+            position: relative;
+            width: 1280px;
+            justify-content: center; 
+        }
+        
+        /* Enforce title at top and content filling space for specific layouts */
+        .slide-container.layout-with-title {
+            justify-content: flex-start;
+        }
+
+        .slide-container.layout-with-title .content-area {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        /* Background Accents */
+        .slide-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(18, 90, 173, 0.05) 0%, transparent 70%);
+            z-index: 0;
+            pointer-events: none;
+        }
+        
+        .slide-container::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(0, 153, 102, 0.05) 0%, transparent 70%);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* --- ANIMATIONS & TRANSITIONS --- */
+        .animated {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        
+        .animated.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Specific Animation for the Logo */
+        @keyframes pulse-zoom {
+            0% { transform: scale(1); box-shadow: 0 10px 20px rgba(18, 90, 173, 0.3); }
+            50% { transform: scale(1.05); box-shadow: 0 15px 25px rgba(18, 90, 173, 0.5); }
+            100% { transform: scale(1); box-shadow: 0 10px 20px rgba(18, 90, 173, 0.3); }
+        }
+        .title-layout .logo-circle {
+            animation: pulse-zoom 3s infinite ease-in-out;
+        }
+        
+        /* CTA Button Pulse */
+        @keyframes cta-pulse {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(18, 90, 173, 0.7); }
+            70% { transform: scale(1.05); box-shadow: 0 0 0 15px rgba(18, 90, 173, 0); }
+            100% { transform: scale(1); }
+        }
+        .cta-button {
+            animation: cta-pulse 2s infinite;
+        }
+        
+        /* Flow Animation (Slide 5) */
+        .flow-item {
+            opacity: 0;
+            transform: scale(0.8);
+            transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+        }
+        .flow-item.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+        
+        /* Typography */
+        h1, h2, h3 {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-dark);
+            margin: 0;
+        }
+
+        h1 {
+            font-size: 64px;
+            font-weight: 700;
+            line-height: 1.1;
+            letter-spacing: -1px;
+            background: linear-gradient(90deg, var(--primary-blue), var(--primary-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .slide-title {
+            font-size: 42px;
+            font-weight: 600;
+            color: var(--primary-blue);
+            margin-bottom: 40px;
+            width: 100%;
+            text-align: left;
+            position: relative;
+            z-index: 1;
+        }
+
+        h3 {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 12px;
+        }
+
+        p, li, td, th {
+            font-size: 18px;
+            line-height: 1.6;
+            color: var(--text-light);
+        }
+        
+        ul {
+            padding-left: 20px;
+        }
+        
+        li {
+            margin-bottom: 10px;
+        }
+
+        /* 3. LAYOUTS */
+
+        /* Title Slide */
+        .title-layout {
+            text-align: center;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .title-layout .logo-circle {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-green));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 32px;
+            font-family: 'Poppins', sans-serif;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 20px rgba(18, 90, 173, 0.3);
+        }
+
+        .title-layout img {
+            max-width: 600px;
+            border-radius: 20px;
+            margin-top: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            transition: all 1s ease-out; /* For animation */
+        }
+
+        /* Two Column */
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            width: 100%;
+            align-items: center;
+            height: 100%;
+        }
+
+        .image-wrapper {
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            height: 100%;
+            max-height: 450px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f8fafc;
+        }
+
+        .image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        /* Contain fit for mockups/logos */
+        .contain-image img {
+            object-fit: contain;
+            padding: 20px;
+        }
+
+        /* Tiled Text with Icons */
+        .tiled-content {
+            display: flex;
+            gap: 30px;
+            width: 100%;
+            justify-content: space-between;
+        }
+
+        .tile {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 30px;
+            flex: 1;
+            text-align: left;
+            transition: transform 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+        }
+        
+        .tile:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            border-color: var(--primary-blue);
+        }
+
+        .tile .icon {
+            font-size: 32px;
+            color: var(--primary-blue);
+            margin-bottom: 20px;
+            background: rgba(18, 90, 173, 0.1);
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+        }
+        
+        /* Problem Slide specific styling */
+        .problem-tile .icon {
+            transition: transform 0.3s ease-out;
+        }
+        .problem-tile:hover .icon {
+            transform: rotate(5deg) scale(1.1);
+        }
+
+        /* Two Column Tiled (Features) */
+        .two-column.tiled {
+            align-items: stretch;
+        }
+
+        .two-column.tiled > div {
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            transition: all 0.5s ease-out; /* For animation */
+        }
+        
+        .two-column.tiled h3 {
+            color: var(--primary-green);
+            border-bottom: 2px solid var(--primary-green);
+            padding-bottom: 15px;
+            display: inline-block;
+        }
+
+        /* Table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: all 0.8s ease-out; /* For animation */
+        }
+
+        th {
+            background: var(--primary-blue);
+            color: white;
+            padding: 18px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 16px;
+            border-bottom: 1px solid #e2e8f0;
+            color: var(--text-dark);
+        }
+        
+        tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .check-icon { color: var(--primary-green); }
+        .cross-icon { color: #ef4444; }
+
+        /* Timeline */
+        .timeline-layout {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            margin-top: 40px;
+            width: 100%;
+        }
+
+        .timeline-layout::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: #e2e8f0;
+            z-index: 0;
+        }
+
+        .timeline-item {
+            position: relative;
+            width: 30%;
+            text-align: center;
+            padding-top: 50px;
+            z-index: 1;
+            /* Animation properties */
+            opacity: 0;
+            transform: scale(0.7) translateX(-50px);
+            transition: all 0.7s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+        
+        .timeline-item.active {
+            opacity: 1;
+            transform: scale(1) translateX(0);
+        }
+
+        .timeline-dot {
+            width: 40px;
+            height: 40px;
+            background: var(--primary-blue);
+            border-radius: 50%;
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            border: 4px solid white;
+            box-shadow: 0 0 0 4px #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        /* Charts - Minimalist for static HTML */
+        .chart-container {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .bar-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .bar-label {
+            width: 150px;
+            text-align: right;
+            margin-right: 20px;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+        
+        .bar-track {
+            flex-grow: 1;
+            background: #f1f5f9;
+            height: 30px;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+        
+        .bar-fill {
+            height: 100%;
+            width: 0%; /* Initial state for animation */
+            transition: width 1.5s ease-out;
+            background: linear-gradient(90deg, var(--primary-blue), #3b82f6);
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 10px;
+            color: white;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        .bar-fill.active {
+            width: var(--target-width); /* Set by JS */
+        }
+
+        /* Doughnut Legend */
+        .doughnut-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 60px;
+        }
+        
+        .doughnut {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            /* Initial state for morph */
+            clip-path: circle(0% at 50% 50%); 
+            transition: clip-path 1.5s ease-out;
+            background: conic-gradient(
+                var(--primary-green) 0% 50%, 
+                var(--accent-orange) 50% 80%, 
+                var(--primary-blue) 80% 100%
+            );
+            position: relative;
+        }
+        
+        .doughnut.active {
+            clip-path: circle(50% at 50% 50%); /* Final state */
+        }
+        
+        .doughnut::after {
+            content: '';
+            position: absolute;
+            width: 180px;
+            height: 180px;
+            background: white;
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            font-size: 18px;
+            opacity: 0;
+            transform: translateX(20px);
+            transition: opacity 0.4s ease-out, transform 0.4s ease-out;
+        }
+        
+        .legend-item.active {
+             opacity: 1;
+             transform: translateX(0);
+        }
+        
+        .color-dot {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+            margin-right: 15px;
+        }
+
+        /* Tiled Images */
+        .image-grid {
+            display: flex;
+            gap: 30px;
+            width: 100%;
+            justify-content: center;
+        }
+        
+        .image-tile {
+            flex: 1;
+            text-align: center;
+            opacity: 0;
+            transform: scale(0.9);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        
+        .image-tile.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+        
+        .image-tile .image-wrapper {
+            height: 300px; /* Standardized height */
+            margin-bottom: 20px;
+        }
+        
+        .image-tile h4 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 20px;
+            margin-bottom: 8px;
+            color: var(--text-dark);
+        }
+
+        /* Q&A / Contact */
+        .contact-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            padding: 50px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.05);
+            opacity: 0;
+            transform: scale(0.95);
+            transition: all 1s ease-out;
+        }
+        .contact-card.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+        
+        .cta-button {
+            background: var(--primary-blue);
+            color: white;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-size: 24px;
+            font-weight: 600;
+            display: inline-block;
+            margin-top: 30px;
+            box-shadow: 0 10px 20px rgba(18, 90, 173, 0.3);
+            transition: all 0.3s ease-out;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 40px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 18px;
+            color: var(--text-dark);
+        }
+
+    </style>
+</head>
+<body>
+
+<!-- Slide 1: Title Slide -->
+<div class="slide-container" id="slide1">
+    <div class="title-layout">
+        <div class="logo-circle animated" data-delay="0.2">FYP</div>
+        <h1 class="animated" data-delay="0.4">FIND YOUR PRODUCT</h1>
+        <p class="animated" data-delay="0.6" style="font-size: 24px; color: var(--text-dark); margin-top: -10px;">Connecting You to Products, Right in Your Neighborhood.</p>
+        <div class="image-wrapper animated" data-delay="0.8" style="max-height: 350px; border: none; box-shadow: none; background: transparent; transform: scale(0.9);">
+            <!-- Image Replacement: 3D Hyper-Local Search Map (Blue) -->
+            <img src="https://placehold.co/600x350/125AAD/FFFFFF?text=3D+Hyper-Local+Search+Map" alt="3D magnifying glass over city map" style="object-fit: contain;">
+        </div>
+    </div>
+</div>
+
+<!-- Slide 2: Problem Statement -->
+<div class="slide-container layout-with-title" id="slide2">
+    <h2 class="slide-title animated" data-delay="0.1">The Local Search Void: Why Can't I Find It?</h2>
+    <div class="content-area">
+        <div class="two-column">
+            <div style="display: flex; flex-direction: column; gap: 30px;">
+                <div class="tile problem-tile animated" data-delay="0.3" style="display: flex; align-items: flex-start; gap: 20px; padding: 20px;">
+                    <div class="icon" style="background: #fee2e2; color: #ef4444;"><i class="fa-solid fa-map-pin"></i></div>
+                    <div>
+                        <h3>Wasted Trips</h3>
+                        <p>Users travel to shops only to find the product is out of stock or unavailable locally.</p>
+                    </div>
+                </div>
+                <div class="tile problem-tile animated" data-delay="0.5" style="display: flex; align-items: flex-start; gap: 20px; padding: 20px;">
+                    <div class="icon" style="background: #ffedd5; color: var(--accent-orange);"><i class="fa-solid fa-clock"></i></div>
+                    <div>
+                        <h3>Time Sink</h3>
+                        <p>Reliance on generic searches or cold calls wastes hours of valuable consumer time.</p>
+                    </div>
+                </div>
+                <div class="tile problem-tile animated" data-delay="0.7" style="display: flex; align-items: flex-start; gap: 20px; padding: 20px; border-left: 5px solid var(--primary-blue);">
+                    <div class="icon" style="background: #e0f2fe; color: var(--primary-blue);"><i class="fa-solid fa-eye-slash"></i></div>
+                    <div>
+                        <h3>Visibility Crisis</h3>
+                        <p><strong>90%</strong> of local shops lack a digital product catalog, making them invisible online.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="image-wrapper contain-image animated" data-delay="0.9" style="box-shadow: 0 10px 25px rgba(245, 166, 35, 0.2);">
+                <!-- Image Replacement: Frustrated Shopper (Orange) -->
+                <img src="https://placehold.co/500x450/F5A623/FFFFFF?text=Frustrated+Shopper+at+Empty+Shelf" alt="Frustrated shopper at empty shelf">
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 3: Market Gap & Opportunity -->
+<div class="slide-container layout-with-title" id="slide3">
+    <h2 class="slide-title animated" data-delay="0.1">The ₹65 Trillion Opportunity</h2>
+    <div class="content-area">
+        <div class="two-column">
+            <div class="animated" data-delay="0.3">
+                <ul style="list-style: none; padding: 0;">
+                    <li style="margin-bottom: 30px;" class="animated" data-delay="0.5">
+                        <h3 style="color: var(--primary-green); font-size: 56px; margin-bottom: 5px;">12M+</h3>
+                        <p style="font-size: 22px;">Small retailers in India ready for digitization.</p>
+                    </li>
+                    <li style="margin-bottom: 30px;" class="animated" data-delay="0.7">
+                        <h3 style="color: var(--primary-blue); font-size: 56px; margin-bottom: 5px;">90%</h3>
+                        <p style="font-size: 22px;">Market is unorganized and underserved by current tech.</p>
+                    </li>
+                </ul>
+                <div class="animated" data-delay="0.9" style="background: #f0fdf4; border: 1px solid var(--primary-green); padding: 20px; border-radius: 12px; margin-top: 20px; transform: scale(1.02); box-shadow: 0 5px 15px rgba(0, 153, 102, 0.1);">
+                    <h4 style="color: var(--primary-green); margin: 0 0 10px 0;">The Gap</h4>
+                    <p style="margin: 0;">Current tech focuses on Services (Food/Travel) or National Delivery. <strong>No one solves real-time local product discovery.</strong></p>
+                </div>
+            </div>
+            <div class="image-wrapper contain-image animated" data-delay="1.1" style="box-shadow: 0 10px 25px rgba(18, 90, 173, 0.2);">
+                <!-- Image Replacement: India Retail Market Infographic (Green) -->
+                <img src="https://placehold.co/500x450/009966/FFFFFF?text=India+Retail+Market+Infographic" alt="India Retail Market Infographic">
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 4: Existing Technologies Comparison -->
+<div class="slide-container layout-with-title" id="slide4">
+    <h2 class="slide-title animated" data-delay="0.1">Current Solutions Fall Short</h2>
+    <div class="content-area">
+        <table class="animated" data-delay="0.3">
+            <thead>
+                <tr>
+                    <th>Platform</th>
+                    <th>Primary Focus</th>
+                    <th>Hyper-Local Stock?</th>
+                    <th>FYP Advantage</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td style="font-weight: 600;">Google Maps</td>
+                    <td>Location & Services</td>
+                    <td class="cross-icon"><i class="fa-solid fa-times"></i> No</td>
+                    <td>Product-Centric Search Engine</td>
+                </tr>
+                <tr>
+                    <td style="font-weight: 600;">Quick Commerce</td>
+                    <td>Speed & FMCG</td>
+                    <td class="cross-icon"><i class="fa-solid fa-times"></i> Limited</td>
+                    <td>Depth across all categories</td>
+                </tr>
+                <tr>
+                    <td style="font-weight: 600;">E-Commerce</td>
+                    <td >Price & Logistics</td>
+                    <td class="cross-icon"><i class="fa-solid fa-times"></i> No</td>
+                    <td>Instant, Zero-Delivery Time</td>
+                </tr>
+                <tr style="background: #f0fdf4;">
+                    <td style="font-weight: 700; color: var(--primary-green);">FYP (Us)</td>
+                    <td><strong>Product Discovery</strong></td>
+                    <td class="check-icon"><i class="fa-solid fa-check-circle"></i> YES</td>
+                    <td><strong>Find "What" is "Where" Now</strong></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Slide 5: Proposed Solution -->
+<div class="slide-container layout-with-title" id="slide5">
+    <h2 class="slide-title animated" data-delay="0.1">FYP: The Hyper-Local Search Engine</h2>
+    <div class="content-area">
+        <div class="two-column">
+            <div class="animated" data-delay="0.3">
+                <!-- Flow Diagram - Now animated with the 'flow-item' class -->
+                <div style="display: flex; gap: 20px; align-items: center; margin-bottom: 40px;">
+                    <div class="icon flow-item" data-flow-delay="0.5" style="font-size: 40px; color: var(--primary-blue);"><i class="fa-solid fa-user"></i></div>
+                    <i class="fa-solid fa-arrow-right flow-item" data-flow-delay="0.7" style="color: #cbd5e1;"></i>
+                    <div class="icon flow-item" data-flow-delay="0.9" style="font-size: 40px; color: var(--primary-blue);"><i class="fa-solid fa-search"></i></div>
+                    <i class="fa-solid fa-arrow-right flow-item" data-flow-delay="1.1" style="color: #cbd5e1;"></i>
+                    <div class="icon flow-item" data-flow-delay="1.3" style="font-size: 40px; color: var(--primary-green);"><i class="fa-solid fa-store"></i></div>
+                    <i class="fa-solid fa-arrow-right flow-item" data-flow-delay="1.5" style="color: #cbd5e1;"></i>
+                    <div class="icon flow-item" data-flow-delay="1.7" style="font-size: 40px; color: var(--accent-orange);"><i class="fa-solid fa-shopping-cart"></i></div>
+                </div>
+                <h3>For Users:</h3>
+                <p style="margin-bottom: 30px;">Search for <strong>"Bosch Drill Bit 4mm"</strong> and see which hardware store <strong>300 meters away</strong> has it in stock right now.</p>
+                <h3>For Vendors:</h3>
+                <p>An easy-to-use digital catalog and instant stock update system.</p>
+            </div>
+            <div class="image-wrapper contain-image animated" data-delay="0.5" style="background: transparent; border: none; box-shadow: 0 10px 25px rgba(0, 153, 102, 0.2);">
+                <!-- Image Replacement: Mobile App Search Screen (Blue) -->
+                <img src="https://placehold.co/500x450/125AAD/FFFFFF?text=Mobile+App+Search+Screen" alt="Mobile App Search Results">
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 6: Key Features - GEMINI INTEGRATED -->
+<div class="slide-container layout-with-title" id="slide6">
+    <h2 class="slide-title animated" data-delay="0.1">Dual-Sided Value Proposition</h2>
+    <div class="content-area">
+        <div class="two-column tiled">
+            <div class="animated" data-delay="0.3">
+                <h3><i class="fa-solid fa-user" style="margin-right: 10px;"></i> User Features</h3>
+                <ul style="list-style: none; padding: 0; margin-top: 20px;">
+                    <li class="animated" data-delay="0.5" style="display: flex; align-items: center; gap: 15px;"><i class="fa-solid fa-check" style="color: var(--primary-blue);"></i> <span>Real-Time Stock Check</span></li>
+                    <li class="animated" data-delay="0.6" style="display: flex; align-items: center; gap: 15px;"><i class="fa-solid fa-check" style="color: var(--primary-blue);"></i> <span>Proximity Search Filter</span></li>
+                    <li class="animated" data-delay="0.7" style="display: flex; align-items: center; gap: 15px;"><i class="fa-solid fa-check" style="color: var(--primary-blue);"></i> <span>Hyper-Local Reviews</span></li>
+                    <!-- NEW GEMINI USER FEATURE -->
+                    <li class="animated" data-delay="0.8" style="display: flex; align-items: center; gap: 15px;"><i class="fa-solid fa-check" style="color: var(--primary-blue);"></i> <span>✨ Instant Product Comparison & Summary (LLM)</span></li>
+                </ul>
+            </div>
+            <div class="animated" data-delay="0.9">
+                <h3 style="color: var(--accent-orange); border-color: var(--accent-orange);"><i class="fa-solid fa-store" style="margin-right: 10px;"></i> Vendor Features</h3>
+                <ul style="list-style: none; padding: 0; margin-top: 20px;">
+                    <!-- ENHANCED GEMINI VENDOR FEATURE -->
+                    <li class="animated" data-delay="1.1" style="display: flex; align-items: center; gap: 15px;"><i class="fa-solid fa-check" style="color: var(--accent-orange);"></i> <span>✨ Gemini-Powered Auto-Cataloguing (Multimodal)</span></li>
+                    <li class="animated" data-delay="1.2" style="display: flex; align-items: center; gap: 15px;"><i class="fa-solid fa-check" style="color: var(--accent-orange);"></i> <span>Local Demand Analytics</span></li>
+                    <li class="animated" data-delay="1.3" style="display: flex; align-items: center; gap: 15px;"><i class="fa-solid fa-check" style="color: var(--accent-orange);"></i> <span>Simple Inventory Management</span></li>
+                    <li class="animated" data-delay="1.4" style="display: flex; align-items: center; gap: 15px;"><i class="fa-solid fa-check" style="color: var(--accent-orange);"></i> <span>Geo-Targeted Promotions</span></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 7: System Architecture -->
+<div class="slide-container layout-with-title" id="slide7">
+    <h2 class="slide-title animated" data-delay="0.1">The Engine Room: Scalable & Robust</h2>
+    <div class="content-area">
+        <div class="two-column">
+            <div style="display: flex; flex-direction: column; gap: 20px;">
+                <div class="animated" data-delay="0.3" style="background: #e0f2fe; padding: 20px; border-radius: 8px; border-left: 5px solid var(--primary-blue);">
+                    <strong>Presentation Layer:</strong> React Native (Mobile) / React (Web)
+                </div>
+                <div class="animated" data-delay="0.5" style="background: #ffedd5; padding: 20px; border-radius: 8px; border-left: 5px solid var(--accent-orange);">
+                    <strong>Logic Layer:</strong> Microservices with Node.js & Express
+                </div>
+                <div class="animated" data-delay="0.7" style="background: #dcfce7; padding: 20px; border-radius: 8px; border-left: 5px solid var(--primary-green);">
+                    <strong>Data Layer:</strong> MongoDB (Product Catalog) & PostgreSQL (Transactions)
+                </div>
+            </div>
+            <div class="image-wrapper contain-image animated" data-delay="0.9" style="box-shadow: 0 10px 25px rgba(18, 90, 173, 0.2);">
+                <!-- Image Replacement: System Architecture Diagram (Blue) -->
+                <img src="https://placehold.co/500x450/125AAD/FFFFFF?text=System+Architecture+Diagram" alt="System Architecture Diagram">
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 8: Research Gap & Innovation -->
+<div class="slide-container layout-with-title" id="slide8">
+    <h2 class="slide-title animated" data-delay="0.1">Our Innovation: Bridging the Divide</h2>
+    <div class="content-area">
+        <div class="tiled-content">
+            <div class="tile animated" data-delay="0.3">
+                <div class="icon"><i class="fa-solid fa-project-diagram"></i></div>
+                <h3>The Product Graph</h3>
+                <p>Mapping product SKUs to precise geo-locations, creating a layer of data that currently doesn't exist in maps.</p>
+            </div>
+            <div class="tile animated" data-delay="0.5">
+                <div class="icon"><i class="fa-solid fa-mobile-screen"></i></div>
+                <h3>Vendor-First Digitization</h3>
+                <p>AI Cataloguing reduces onboarding friction, making real-time inventory feasible for mom-and-pop shops.</p>
+            </div>
+            <div class="tile animated" data-delay="0.7">
+                <div class="icon"><i class="fa-solid fa-chart-line"></i></div>
+                <h3>Demand Prediction Loop</h3>
+                <p>Capturing "failed searches" to tell vendors exactly what they should be stocking.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 9: Feasibility & Tech Stack - GEMINI INTEGRATED -->
+<div class="slide-container layout-with-title" id="slide9">
+    <h2 class="slide-title animated" data-delay="0.1">Built to Scale, Ready to Launch</h2>
+    <div class="content-area">
+        <div class="two-column">
+            <div class="animated" data-delay="0.3">
+                <p style="font-size: 20px; margin-bottom: 30px;">We leverage open-source, proven technologies to ensure high scalability and low capital expenditure.</p>
+                <ul style="font-size: 20px; list-style: none;">
+                    <li class="animated" data-delay="0.5" style="margin-bottom: 15px;"><i class="fa-brands fa-react" style="color: #61DAFB; width: 30px;"></i> <strong>Frontend:</strong> React Native</li>
+                    <li class="animated" data-delay="0.6" style="margin-bottom: 15px;"><i class="fa-brands fa-node-js" style="color: #339933; width: 30px;"></i> <strong>Backend:</strong> Node.js & Express</li>
+                    <li class="animated" data-delay="0.7" style="margin-bottom: 15px;"><i class="fa-brands fa-aws" style="color: #FF9900; width: 30px;"></i> <strong>Cloud:</strong> AWS (EC2, S3, RDS)</li>
+                    <li class="animated" data-delay="0.8" style="margin-bottom: 15px;"><i class="fa-solid fa-database" style="color: #4DB33D; width: 30px;"></i> <strong>Database:</strong> MongoDB & PostgreSQL</li>
+                    <!-- NEW GEMINI TECH STACK ENTRY -->
+                    <li class="animated" data-delay="0.9" style="margin-bottom: 15px;"><i class="fa-solid fa-wand-magic-sparkles" style="color: #6366f1; width: 30px;"></i> <strong>AI Platform:</strong> Gemini API (Multimodal & Grounded)</li>
+                </ul>
+            </div>
+            <div class="image-wrapper contain-image animated" data-delay="0.9" style="box-shadow: 0 10px 25px rgba(245, 166, 35, 0.2);">
+                <!-- Image Replacement: Tech Stack Flow Chart (Orange) -->
+                <img src="https://placehold.co/500x450/F5A623/FFFFFF?text=Tech+Stack+Flow+Chart" alt="Tech Stack Flow">
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 10: Execution Plan - Heavily Animated -->
+<div class="slide-container layout-with-title" id="slide10">
+    <h2 class="slide-title animated" data-delay="0.1">Roadmap to Rollout</h2>
+    <div class="content-area">
+        <div class="timeline-layout">
+            <div class="timeline-item" data-timeline-delay="0.5">
+                <div class="timeline-dot"><i class="fa-solid fa-tools"></i></div>
+                <h3 style="color: var(--primary-blue);">Phase 1 (6 Mo)</h3>
+                <p>MVP Launch (1 City)<br>500 Vendors<br>Core App Functionality</p>
+            </div>
+            <div class="timeline-item" data-timeline-delay="1.0">
+                <div class="timeline-dot" style="background: var(--accent-orange);"><i class="fa-solid fa-chart-simple"></i></div>
+                <h3 style="color: var(--accent-orange);">Phase 2 (12 Mo)</h3>
+                <p>Scale to 3 Tier-1 Cities<br>Vendor Analytics Dashboard<br>10,000 MAUs</p>
+            </div>
+            <div class="timeline-item" data-timeline-delay="1.5">
+                <div class="timeline-dot" style="background: var(--primary-green);"><i class="fa-solid fa-rocket"></i></div>
+                <h3 style="color: var(--primary-green);">Phase 3 (18+ Mo)</h3>
+                <p>National Expansion<br>AI Demand Prediction<br>Open API for Partners</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 11: Expected Outcomes -->
+<div class="slide-container layout-with-title" id="slide11">
+    <h2 class="slide-title animated" data-delay="0.1">Transforming Local Commerce</h2>
+    <div class="content-area">
+        <div class="tiled-content">
+            <div class="tile animated" data-delay="0.3" style="border-top: 5px solid var(--primary-blue);">
+                <div class="icon" style="background: #e0f2fe;"><i class="fa-solid fa-clock"></i></div>
+                <h3>User Benefit</h3>
+                <p><strong>Zero-Waste Shopping.</strong> Eliminates travel time and search frustration. Saves 3-4 hours per month.</p>
+            </div>
+            <div class="tile animated" data-delay="0.5" style="border-top: 5px solid var(--primary-green);">
+                <div class="icon" style="background: #dcfce7; color: var(--primary-green);"><i class="fa-solid fa-shop"></i></div>
+                <h3>Vendor Benefit</h3>
+                <p><strong>Hyper-Local Sales Uplift.</strong> Drives high-intent foot traffic. 20-30% predicted revenue increase.</p>
+            </div>
+            <div class="tile animated" data-delay="0.7" style="border-top: 5px solid var(--accent-orange);">
+                <div class="icon" style="background: #ffedd5; color: var(--accent-orange);"><i class="fa-solid fa-globe"></i></div>
+                <h3>Ecosystem</h3>
+                <p><strong>Digitizing the Undigitized.</strong> Accelerates digital adoption for 1 Million+ small Indian businesses.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 12: Business Model - Animated Doughnut Chart -->
+<div class="slide-container layout-with-title" id="slide12">
+    <h2 class="slide-title animated" data-delay="0.1">Revenue Streams</h2>
+    <div class="content-area">
+        <div class="doughnut-container">
+            <div class="doughnut" id="revenue-doughnut"></div>
+            <div class="legend">
+                <div class="legend-item" data-legend-delay="0.5">
+                    <div class="color-dot" style="background: var(--primary-green);"></div>
+                    <div>
+                        <strong>Subscription (50%)</strong>
+                        <div style="font-size: 14px; color: var(--text-light);">Premium Vendor Tools & Analytics</div>
+                    </div>
+                </div>
+                <div class="legend-item" data-legend-delay="0.7">
+                    <div class="color-dot" style="background: var(--accent-orange);"></div>
+                    <div>
+                        <strong>Advertising (30%)</strong>
+                        <div style="font-size: 14px; color: var(--text-light);">Geo-Targeted Brand Promos</div>
+                    </div>
+                </div>
+                <div class="legend-item" data-legend-delay="0.9">
+                    <div class="color-dot" style="background: var(--primary-blue);"></div>
+                    <div>
+                        <strong>Fees (20%)</strong>
+                        <div style="font-size: 14px; color: var(--text-light);">Transactional Commissions (Future)</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 13: Market Expansion Plan -->
+<div class="slide-container layout-with-title" id="slide13">
+    <h2 class="slide-title animated" data-delay="0.1">Phased Expansion Strategy</h2>
+    <div class="content-area">
+        <div class="two-column">
+            <div style="display: flex; flex-direction: column; gap: 20px;">
+                <div class="animated" data-delay="0.3" style="border-left: 4px solid var(--primary-blue); padding-left: 20px;">
+                    <h3 style="color: var(--primary-blue);">Wave 1: Validation</h3>
+                    <p>Bangalore, Mumbai, Delhi. Focus on product depth in high-density areas.</p>
+                </div>
+                <div class="animated" data-delay="0.5" style="border-left: 4px solid var(--accent-orange); padding-left: 20px;">
+                    <h3 style="color: var(--accent-orange);">Wave 2: Scalability</h3>
+                    <p>Hyderabad, Chennai, Pune. Tech-friendly growing markets.</p>
+                </div>
+                <div class="animated" data-delay="0.7" style="border-left: 4px solid var(--primary-green); padding-left: 20px;">
+                    <h3 style="color: var(--primary-green);">Wave 3: Market Share</h3>
+                    <p>Tier-2 Cities. Leverage data and lower competition for mass adoption.</p>
+                </div>
+            </div>
+            <div class="image-wrapper contain-image animated" data-delay="0.9" style="box-shadow: 0 10px 25px rgba(0, 153, 102, 0.2);">
+                <!-- Image Replacement: India Expansion Map (Green) -->
+                <img src="https://placehold.co/500x450/009966/FFFFFF?text=India+Expansion+Map+with+Waves" alt="India Expansion Map">
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 14: KPIs & Metrics - Animated Bar Chart -->
+<div class="slide-container layout-with-title" id="slide14">
+    <h2 class="slide-title animated" data-delay="0.1">Key Performance Indicators (Year 1)</h2>
+    <div class="content-area">
+        <div class="chart-container">
+            <div class="bar-row animated" data-delay="0.3">
+                <div class="bar-label">Vendors Onboarded</div>
+                <div class="bar-track"><div class="bar-fill" data-value="80" style="background: var(--primary-green);">10,000</div></div>
+            </div>
+            <div class="bar-row animated" data-delay="0.5">
+                <div class="bar-label">Monthly Active Users</div>
+                <div class="bar-track"><div class="bar-fill" data-value="65" style="background: var(--primary-blue);">50,000</div></div>
+            </div>
+            <div class="bar-row animated" data-delay="0.7">
+                <div class="bar-label">Stock Hit Rate</div>
+                <div class="bar-track"><div class="bar-fill" data-value="85" style="background: var(--accent-orange);">85%</div></div>
+            </div>
+            <div class="bar-row animated" data-delay="0.9">
+                <div class="bar-label">Retention Rate</div>
+                <div class="bar-track"><div class="bar-fill" data-value="70" style="background: #64748b;">70%</div></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 15: Risks & Mitigation -->
+<div class="slide-container layout-with-title" id="slide15">
+    <h2 class="slide-title animated" data-delay="0.1">Anticipating Challenges</h2>
+    <div class="content-area">
+        <table class="animated" data-delay="0.3">
+            <thead>
+                <tr>
+                    <th>Risk Area</th>
+                    <th>Challenge</th>
+                    <th>Mitigation Strategy</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="animated" data-delay="0.5">
+                    <td><i class="fa-solid fa-user-xmark" style="color: #ef4444;"></i> Adoption</td>
+                    <td>Vendor Resistance to Tech</td>
+                    <td>Ultra-simple UI, AI-Cataloguing tool, Ground support team.</td>
+                </tr>
+                <tr class="animated" data-delay="0.7">
+                    <td><i class="fa-solid fa-triangle-exclamation" style="color: var(--accent-orange);"></i> Data</td>
+                    <td>Stale Inventory Data</td>
+                    <td>Gamified updates, Automated reminders, Audit algorithms.</td>
+                </tr>
+                <tr class="animated" data-delay="0.9">
+                    <td><i class="fa-solid fa-gavel" style="color: var(--text-dark);"></i> Competition</td>
+                    <td>Entry of Major Players</td>
+                    <td>First-mover advantage in vendor-side tech & hyperlocal data.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Slide 16: Future Scope - More Pictures -->
+<div class="slide-container layout-with-title" id="slide16">
+    <h2 class="slide-title animated" data-delay="0.1">The Road Ahead</h2>
+    <div class="content-area">
+        <div class="image-grid">
+            <div class="image-tile" data-image-delay="0.3">
+                <div class="image-wrapper" style="box-shadow: 0 10px 20px rgba(18, 90, 173, 0.2);">
+                    <!-- Image Replacement: AI Prediction Model (Blue) -->
+                    <img src="https://placehold.co/400x300/125AAD/FFFFFF?text=AI+Prediction+Model" alt="AI Brain" style="object-fit: cover; width: 100%; height: 100%;">
+                </div>
+                <h4>AI Demand Prediction</h4>
+            </div>
+            <div class="image-tile" data-image-delay="0.5">
+                <div class="image-wrapper" style="box-shadow: 0 10px 20px rgba(0, 153, 102, 0.2);">
+                     <!-- Image Replacement: Multilingual Support (Green) -->
+                    <img src="https://placehold.co/400x300/009966/FFFFFF?text=Multilingual+Support" alt="Multilingual Support">
+                </div>
+                <h4>Regional Languages</h4>
+            </div>
+            <div class="image-tile" data-image-delay="0.7">
+                <div class="image-wrapper" style="box-shadow: 0 10px 20px rgba(245, 166, 35, 0.2);">
+                    <!-- Image Replacement: Delivery Integration (Orange) -->
+                    <img src="https://placehold.co/400x300/F5A623/FFFFFF?text=Delivery+Integration" alt="Delivery Drone" style="object-fit: cover; width: 100%; height: 100%;">
+                </div>
+                <h4>Integrated Delivery</h4>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 17: Demo Screens - More Pictures (Mockups) -->
+<div class="slide-container layout-with-title" id="slide17">
+    <h2 class="slide-title animated" data-delay="0.1">FYP In Action</h2>
+    <div class="content-area">
+        <div class="image-grid">
+             <div class="image-tile" data-image-delay="0.3">
+                <div class="image-wrapper contain-image">
+                    <!-- Image Replacement: Mobile Search Screen (Blue) -->
+                    <img src="https://placehold.co/400x300/125AAD/FFFFFF?text=Mobile+Search+Screen" alt="Search Screen">
+                </div>
+                <h4>Smart Search</h4>
+            </div>
+             <div class="image-tile" data-image-delay="0.5">
+                <div class="image-wrapper contain-image">
+                     <!-- Image Replacement: Product Detail View (Green) -->
+                    <img src="https://placehold.co/400x300/009966/FFFFFF?text=Product+Detail+View" alt="Product Detail">
+                </div>
+                <h4>Real-Time Stock</h4>
+            </div>
+             <div class="image-tile" data-image-delay="0.7">
+                <div class="image-wrapper contain-image">
+                     <!-- Image Replacement: Vendor Analytics Dashboard (Orange) -->
+                    <img src="https://placehold.co/400x300/F5A623/FFFFFF?text=Vendor+Analytics+Dashboard" alt="Vendor Dashboard">
+                </div>
+                <h4>Vendor Analytics</h4>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 18: The Team -->
+<div class="slide-container layout-with-title" id="slide18">
+    <h2 class="slide-title animated" data-delay="0.1">The Core Team</h2>
+    <div class="content-area">
+        <div class="tiled-content">
+            <div class="tile animated" data-delay="0.3" style="text-align: center; border-top: 5px solid var(--primary-blue);">
+                <!-- Image Replacement: CEO Profile (Blue) -->
+                <img src="https://placehold.co/150x150/125AAD/FFFFFF?text=CEO" alt="CEO" style="border-radius: 50%; margin-bottom: 20px; width: 150px; height: 150px;">
+                <h3>Arjun Mehta</h3>
+                <p style="color: var(--primary-blue); font-weight: 600;">Founder & CEO</p>
+                <p style="font-size: 14px;">Ex-Amazon. Expert in Supply Chain.</p>
+            </div>
+            <div class="tile animated" data-delay="0.5" style="text-align: center; border-top: 5px solid var(--primary-green);">
+                <!-- Image Replacement: CTO Profile (Green) -->
+                <img src="https://placehold.co/150x150/009966/FFFFFF?text=CTO" alt="CTO" style="border-radius: 50%; margin-bottom: 20px; width: 150px; height: 150px;">
+                <h3>Priya Sharma</h3>
+                <p style="color: var(--primary-blue); font-weight: 600;">CTO</p>
+                <p style="font-size: 14px;">Full-stack expert. 10yrs exp.</p>
+            </div>
+            <div class="tile animated" data-delay="0.7" style="text-align: center; border-top: 5px solid var(--accent-orange);">
+                <!-- Image Replacement: Head of Ops Profile (Orange) -->
+                <img src="https://placehold.co/150x150/F5A623/FFFFFF?text=Head+of+Ops" alt="Head of Ops" style="border-radius: 50%; margin-bottom: 20px; width: 150px; height: 150px;">
+                <h3>Rahul Singh</h3>
+                <p style="color: var(--primary-blue); font-weight: 600;">Head of Operations</p>
+                <p style="font-size: 14px;">Scaled local startups to 100k users.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 19: Thank You - Animated CTA -->
+<div class="slide-container" id="slide19">
+    <div class="contact-card animated" data-delay="0.3">
+        <h1 style="font-size: 72px; margin-bottom: 20px;">Thank You</h1>
+        <p style="font-size: 24px; max-width: 700px; margin: 0 auto;">We are building the digital backbone for India's local retail. Join us in this journey.</p>
+        <a href="#" class="cta-button" style="text-decoration: none;">Let's Schedule a Pilot</a>
+        <div class="contact-info">
+            <div class="contact-item"><i class="fa-solid fa-envelope"></i> contact@fyp-app.in</div>
+            <div class="contact-item"><i class="fa-solid fa-phone"></i> +91 98765 43210</div>
+            <div class="contact-item"><i class="fa-solid fa-globe"></i> www.fyp-app.in</div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // --- Universal Fade-In Animation Trigger ---
+        // Applies the 'active' class to all elements with 'animated' class after their respective delay.
+        document.querySelectorAll('.animated').forEach(el => {
+            const delay = parseFloat(el.getAttribute('data-delay')) || 0.1;
+            setTimeout(() => {
+                el.classList.add('active');
+            }, delay * 1000);
+        });
+
+        // --- Slide 5: Flow Animation Trigger ---
+        // Staggered sequence animation for the user flow icons.
+        document.querySelectorAll('.flow-item').forEach(el => {
+            const delay = parseFloat(el.getAttribute('data-flow-delay')) || 0.1;
+             setTimeout(() => {
+                el.classList.add('active');
+            }, delay * 1000);
+        });
+        
+        // --- Slide 10: Timeline Animation Trigger ---
+        // Staggered slide-in for timeline items.
+        document.querySelectorAll('.timeline-item').forEach(el => {
+            const delay = parseFloat(el.getAttribute('data-timeline-delay')) || 0.1;
+             setTimeout(() => {
+                el.classList.add('active');
+            }, delay * 1000);
+        });
+
+        // --- Slide 12: Doughnut Chart Animation Trigger ---
+        const doughnut = document.getElementById('revenue-doughnut');
+        const legendItems = document.querySelectorAll('#slide12 .legend-item');
+        setTimeout(() => {
+            if (doughnut) doughnut.classList.add('active');
+            
+            // Stagger legend reveal after doughnut appears
+            legendItems.forEach((el, index) => {
+                const delay = parseFloat(el.getAttribute('data-legend-delay')) || (1.5 + index * 0.3); // Starts after doughnot (1.5s)
+                 setTimeout(() => {
+                    el.classList.add('active');
+                }, delay * 1000);
+            });
+        }, 100);
+
+        // --- Slide 14: Bar Chart Animation Trigger ---
+        document.querySelectorAll('.bar-fill').forEach(bar => {
+            const value = bar.getAttribute('data-value');
+            bar.style.setProperty('--target-width', `${value}%`);
+            
+            // Stagger bar fill animation
+            const parentRow = bar.closest('.bar-row');
+            const delay = parseFloat(parentRow.getAttribute('data-delay')) || 0.1;
+             setTimeout(() => {
+                bar.classList.add('active');
+            }, delay * 1000 + 500); // 500ms extra delay for bar to start after row slides in
+        });
+        
+        // --- Image Grid Animation Trigger (Slides 16 & 17) ---
+        document.querySelectorAll('.image-tile').forEach(el => {
+            const delay = parseFloat(el.getAttribute('data-image-delay')) || 0.1;
+            setTimeout(() => {
+                el.classList.add('active');
+            }, delay * 1000);
+        });
+        
+    });
+</script>
+</body>
+</html>
